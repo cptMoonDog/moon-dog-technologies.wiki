@@ -42,11 +42,8 @@ Any inclination greater can be achieved twice a day.
  If `all` or `any` is specified, rocket will be launched at the nearest Node.
  Launch azimuth will be which ever is necessary.
 
-
-   ////////////////////////// Launch Options /////////////////////////////////////
-   launch_param:add("azimuthHemisphere",   "all").
-
-   //Fudge factor  
+### `timeOfFlight`
+   Fudge factor  
    // Why this is needed: This script is capable of launching into inclined orbits, 
    // however the inclination is not achieved instantly upon launch, which means 
    // the Longitude of the Ascending node will be off slightly (in the direction of rotation).
