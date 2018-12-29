@@ -19,7 +19,7 @@ Launch Parameters
 Launch parameters stored in the `launch_param` lexicon tell the launch control system how to behave.
 You define them in Launch vehicle definition files, in `/lv`.
 
-###`inclination`
+### `inclination`
 Inclination is the angle of the orbital plane to the plane of the equator.
  - Scalar Value between 0 and 180
 
@@ -27,13 +27,13 @@ Inclination is the angle of the orbital plane to the plane of the equator.
 "Longitude of Ascending Node" also known as "Right-Ascension Ascending Node".  The angle between the Celestial Prime Meridian and the "Ascending Node" (point where the orbit crosses the equator from south to north). 
  - Scalar Value between 0 and 360
 
-###`launchTime`
+### `launchTime`
 When to launch. One of the following:
  - `now` launch immediately following the [countdown](#countdown)
  - `window` launch at the window necessary for the [LAN](#lan)
  - Scalar Value: The time to launch in absolute time
 
-###`azimuthHemisphere`
+### `azimuthHemisphere`
 Any inclination greater can be achieved twice a day.  
  If `north` is specified, rocket will be launched at the Ascending Node.
  Launch azimuth will be on a northerly heading.
