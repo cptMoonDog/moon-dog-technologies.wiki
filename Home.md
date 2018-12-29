@@ -1,5 +1,5 @@
 Welcome to the kos-missions wiki!
-
+(Currently a work in progress.  Tread with care.)
 Scope
 =====
 
@@ -21,7 +21,7 @@ You define them in Launch vehicle definition files, in `/lv`.
 Inclination is the angle of the orbital plane to the plane of the equator.
  - Scalar Value between 0 and 180
 
-###`lan`
+### `lan`
 "Longitude of Ascending Node" also known as "Right-Ascension Ascending Node".  The angle between the Celestial Prime Meridian and the "Ascending Node" (point where the orbit crosses the equator from south to north). 
  - Scalar Value between 0 and 360
 
