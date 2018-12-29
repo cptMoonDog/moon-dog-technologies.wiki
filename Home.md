@@ -1,5 +1,7 @@
 Welcome to the kos-missions wiki!
+
 (Currently a work in progress.  Tread with care.)
+
 Scope
 =====
 
