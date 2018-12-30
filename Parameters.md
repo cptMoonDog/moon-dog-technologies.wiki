@@ -78,8 +78,8 @@ Tells the system how to construct the throttle program.
              [apo at which this function should take control], [apo of final orbit], and [function parameter (optional)]
  - `table` sets the throttle from a table of values versus `throttleReferenceVar` and uses a spline function to smooth the output.
           In this case, `launch_param["throttleProfile"]` is a list (yes, list), of [ReferenceVar], [throttle] pairs.
-          Note 1: The throttle setting in a row of the table is the value for the throttle up to, NOT following the reference value.  
-          Note 2: This is the best method if you want the "perfect" ascent. It can be fully customized for your lift vehicle, no other method can fully account for the peculiarities of a specific rocket. Of course, the downsides include increased development time and effort. 
+         - Note 1: The throttle setting in a row of the table is the value for the throttle up to, NOT following the reference value.  
+         - Note 2: This is the best method if you want the "perfect" ascent. It can be fully customized for your lift vehicle, no other method can fully account for the peculiarities of a specific rocket. Of course, the downsides include increased development time and effort. 
 
    Note: For comparison, MechJeb defines a curve versus altitude and forces the rocket to follow it.
          The Gravity Turn mod uses a "Zero-Lift" maneuver (Always pointing prograde), and adjusts the throttle to maintain a constant eta:apoapsis.
@@ -89,6 +89,7 @@ Tells the system how to construct the throttle program.
 Currently accepts the following:
 For `throttleProgramType`: `setpoint`
    - `etaAPO` uses eta:apoapsis as the process variable
+
 For `throttleProgramType`: `table`
    - `APO` uses ship:apoapsis
    - `MET` uses `MISSIONTIME`
@@ -99,10 +100,12 @@ For `throttleProgramType`: `setpoint` three items:
    - apo at which this function should take control (full throttle prior)
    - apo of final orbit
    - setpoint for PID
+
 For `throttleProgramType`: `function` three items:
    - apo at which this function should take control (full throttle prior)
    - apo of final orbit
    - an optional parameter for the function
+
 For `throttleProgramType`: `table` a series of n `throttleReferenceVar`, throttle value pairs
 
 ## Examples:
@@ -145,28 +148,19 @@ This table is using Mission Elapsed Time, like the Saturn V used.
                                                 )).
 
 ### `upperstage`
-    This tells the system which upper stage is installed.
-    This information is used primarily by the circularization burn.
-    Please see `0:/config/engine-stats.ks` for defined engine names.
+This tells the system which upper stage is installed.
+This information is used primarily by the circularization burn.
+Please see `0:/config/engine-stats.ks` for defined engine names.
     - String: Name of engine/cluster defined in `0:/config/engine-stats.ks`
 
-   //The system will display a countdown of this length before any launch.
-   launch_param:add("countDownLength",      20).
+### `countDownLength`
+   The system will display a countdown of this length before any launch.
+ - Scalar seconds
 
-   //Indicates use of a stage-and-a-half design, and altitude to force staging.
-   launch_param:add("stageandahalf", 34000).
+### `stageandahalf`
+   Indicates use of a stage-and-a-half design, and altitude to force staging.
+ - Scalar 
 
-   // These assume certain parts have been added to action groups
-   // Activate AG1 at 60km (Jettison fairing)
-   launch_param:add("AG1", 60000).
-   // Activate AG2 at 65km (Activate solar panels and antennas)
-   launch_param:add("AG2", 65000).
-   // Force MECO Shutdown main engine and use upperstage/OMS to complete orbital insertion; after leaving atmosphere.
-   launch_param:add("AG10", ship:orbit:body:atm:height).
-Key|Values
----|-----
-inclination|Scalar Value
-lan|Longitude of Ascending Node/RAAN
-launchTime|`now` or `window`
-azimuthHemisphere|`north`, `south` or `any` determines the launch trajectory
-timeOfFlight|Scalar fudge factor
+### `AG[1-10]`
+   Activates action group at a given altitude
+   - Scalar
