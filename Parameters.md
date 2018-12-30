@@ -18,11 +18,13 @@ When to launch. One of the following:
  - Scalar Value: The time to launch in absolute time
 
 ### `azimuthHemisphere`
-Any inclination greater can be achieved twice a day.  
+Any inclination greater than the current latitude can be achieved twice a day.  
  If `north` is specified, rocket will be launched at the Ascending Node.
  Launch azimuth will be on a northerly heading.
+
  If `south` is specified, rocket will be launched at the Descending Node.
  Launch azimuth will be on a southerly heading.
+
  If `all` or `any` is specified, rocket will be launched at the nearest Node.
  Launch azimuth will be which ever is necessary.
 
