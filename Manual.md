@@ -1,4 +1,9 @@
-Extending the System
+Launch Control
+==============
+Launch is controlled primarily by launch vehicle definition files in `0:/lv`.  Each file maintains the `launch_param` parameters for a particular launch vehicle.
+See [Launch Parameters](Parameters) for more information.
+
+Automated Mission Running
 ====================
 ### Writing Additions to the `MISSION_PLAN`
 You can also add your own routines to the mission sequence in the following way:
