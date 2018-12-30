@@ -19,14 +19,9 @@ When to launch. One of the following:
 
 ### `azimuthHemisphere`
 Any inclination greater than the current latitude can be achieved twice a day.  
- If `north` is specified, rocket will be launched at the Ascending Node.
- Launch azimuth will be on a northerly heading.
-
- If `south` is specified, rocket will be launched at the Descending Node.
- Launch azimuth will be on a southerly heading.
-
- If `all` or `any` is specified, rocket will be launched at the nearest Node.
- Launch azimuth will be which ever is necessary.
+ - If `north`, rocket will be launched at the Ascending Node. Launch azimuth will be on a northerly heading.
+ - If `south`, rocket will be launched at the Descending Node. Launch azimuth will be on a southerly heading.
+ - If `all` or `any`, rocket will be launched at the nearest Node. Launch azimuth will be which ever is necessary.
 
 ### `timeOfFlight`
 A Fudge factor  
@@ -38,7 +33,7 @@ A Fudge factor
     should be the same as the amount of time it takes to achieve the proper inclination, which 
     will also be about the same as the amount of time needed to achieve orbital velocity.  
     For the record, this will vary with the inclination.
-    - Scalar Value: seconds
+ - Scalar Value: seconds
 
 # Ascent Guidance Parameters 
    Any ascent to orbit will require addressing the following considerations:
@@ -75,15 +70,13 @@ The throttle program is constructed on the fly with reference to parameters `thr
 
 ### `throttleProgramType`
 Tells the system how to construct the throttle program.  
-    1. `setpoint` maintains a set value for the `launch_param["throttleReferenceVar"]` using a PID.
+ - `setpoint` maintains a set value for the `launch_param["throttleReferenceVar"]` using a PID.
           In this case, `launch_param["throttleProfile"]` is a list of three items:
              [apo at which this function should take control], [apo of final orbit], and [setpoint for PID]
-
-    2. `function` returns the value of a custom function defined in: `config/launch/throttle_functions.ks`
+ - `function` returns the value of a custom function defined in: `config/launch/throttle_functions.ks`
           In this case, `launch_param["throttleProfile"]` is a list of two or three items:
              [apo at which this function should take control], [apo of final orbit], and [function parameter (optional)]
-
-    3. `table` sets the throttle from a table of values versus `throttleReferenceVar` and uses a spline function to smooth the output.
+ - `table` sets the throttle from a table of values versus `throttleReferenceVar` and uses a spline function to smooth the output.
           In this case, `launch_param["throttleProfile"]` is a list (yes, list), of [ReferenceVar], [throttle] pairs.
           Note 1: The throttle setting in a row of the table is the value for the throttle up to, NOT following the reference value.  
           Note 2: This is the best method if you want the "perfect" ascent. It can be fully customized for your lift vehicle, no other method can fully account for the peculiarities of a specific rocket. Of course, the downsides include increased development time and effort. 
