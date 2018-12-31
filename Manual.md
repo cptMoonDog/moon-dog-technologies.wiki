@@ -33,7 +33,7 @@ Automated missions are controlled by mission definition files stored in `0:/miss
 You can put anything you want in a mission file.  When they are called, they are simply run as-is.  However...
 
 ## Mission Structure
-Mission files *can* be used to create a list of [programs](programs) to be run in order, to achieve a goal.  For instance, say you wanted to go to the Mun.  You can write up a mission to the Mun like this:
+Mission files *can* be used to create a list of [programs](#programs) to be run in order, to achieve a goal.  For instance, say you wanted to go to the Mun.  You can write up a mission to the Mun like this:
 
     //Load programs into memory
     runpath("0:/programs/lko-to-moon.ks").
