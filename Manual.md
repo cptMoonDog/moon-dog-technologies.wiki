@@ -1,3 +1,9 @@
+# Manual
+
+### [Launch](#Launch Control)
+### [Mission Running](#Automated Mission Running)
+### [Kernel](#Kernel)
+
 ### Unique Features
 It can at times be useful to maintain different names for the spacecraft, the craftfile and the launch.  For instance, the Apollo 12 mission launched atop a Saturn V and the primary spacecraft was named CSM Yankee Clipper.  As this relates to the game, the `0:/lv_boot.ks` and `0:/payload_boot.ks` bootfiles accept parameters through the nameTag of the KOS processor part.  So, you could for instance name your Apollo 12 craftfile in the VAB as SA-507, tell the launch vehicle to use the Saturn V launch routine and on launch have the vehicle name changed to Yankee Clipper. For details see below.
 

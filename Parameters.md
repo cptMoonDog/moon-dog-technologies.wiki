@@ -1,7 +1,7 @@
 Launch Parameters
 =================
 Launch parameters stored in the `launch_param` lexicon tell the launch control system how to behave.
-You define them in Launch vehicle definition files, in `/lv`.
+You define them in Launch vehicle definition files, in `0:/lv`.
 
 ### `inclination`
 Inclination is the angle of the orbital plane to the plane of the equator.
