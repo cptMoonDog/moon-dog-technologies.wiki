@@ -17,7 +17,7 @@ See [Launch Parameters](Parameters) for more information.
  1. Design a Launch Vehicle.
     - Make sure to include a KOS processor *on the upperstage*, with the bootfile `lv_boot.ks` and a probe core.
  2. Make a copy of `template.ks` in the `0:/lv` directory.
-    - Name it using the following format: `[CRAFT NAME].ks`
+    - Name it using the following format: `[VEHICLE NAME].ks`
  3. Edit your new Launch Vehicle definition file.
     - Change any of the the default values to ones appropriate for your launch vehicle.
  4. In the VAB:
@@ -42,9 +42,9 @@ You can put anything you want in a mission file.  When they are called, they are
 Mission files *can* be used to create a list of [programs](#programs) to be run in order, to achieve a goal.  For instance, say you wanted to go to the Mun.  You can write up a mission to the Mun like this:
 
     //Load programs into memory
-    runpath("0:/programs/lko-to-moon.ks").
-    runpath("0:/programs/warp-to-soi.ks").
-    runpath("0:/programs/powered-capture.ks").
+    runpath("0:/programs/std/lko-to-moon.ks").
+    runpath("0:/programs/std/warp-to-soi.ks").
+    runpath("0:/programs/std/powered-capture.ks").
 
     //Define the sequence in which to run them
     available_programs["lko-to-moon"]("Mun", "spark").
@@ -61,13 +61,10 @@ Mission files *can* be used to create a list of [programs](#programs) to be run 
     - Make sure to include a KOS processor and a probe core.
  2. In the VAB:
     - Set the bootfile for the KOS processor on the spacecraft to `payload_boot.ks`.
-    - Set the bootfile parameters in the nameTag of the KOS processor.
+    - Set the nameTag of the KOS processor to `[name you want your ship to have]:[name of mission to run], [mission parameter 1], [mission parameter 2], ... [mission parameter n]`.
  3. Mount your payload to your launch vehicle.
 
 Note: The payload KOS processor will wait until the launch vehicle delivers it to circular orbit and then run it's mission.
-
-### Payload Boot Parameters
- - `[spacecraft name]:[mission to run]`.
 
 ## Programs
 Program files are intended to be concise routines for achieving a well defined objective, they can be found in `0:/programs`.  These script files contain several levels of scope.  They consist of:
@@ -100,10 +97,6 @@ Header:
     if not (defined available_programs) declare global available_programs is lexicon().
     if not (defined kernel_ctl) runpath("0:/lib/core/kernel.ks"). 
     
-    //Add initialzer for this program sequence to the lexicon of available programs
-    // Could be written as available_programs:add...but that occasionally produces an error when run as a standalone script.
-
-
 Initializer Delegate:
 
     set available_programs[programName] to {
@@ -114,12 +107,12 @@ Initializer Delegate:
        if not (defined phys_lib) runpath("0:/lib/physics.ks").
        
     //======== Parameters used by the program ====
-       // Don't forget to update the standalone system, above, if you change the number of parameters here.
        declare parameter engineName.
        declare parameter newInc.
     
     //======== Local Variables =====
-    
+       local var is 1.
+
     //=============== Begin program sequence Definition ===============================
        // The actual instructions implementing the program are in delegates, Which the initializer adds to the MISSION_PLAN.
        // In this case, the first part of the program sequence
@@ -133,6 +126,8 @@ Initializer Delegate:
      }.
 
 #### Kernel
+The "kernel" is a simple run-mode system or state-machine. Subroutines are placed in the `MISSION_PLAN` list, and the return value tells the system whether to advance, repeat, or go back.  It is also possible to have "background processes" execute in a quasi-concurrent fashion, with the `INTERRUPTS` list.
+
 Subroutine return values:
 
  * `OP_CONTINUE` tells the kernel to run this function again.
