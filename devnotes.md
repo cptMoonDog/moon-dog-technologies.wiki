@@ -1,3 +1,66 @@
+New Vision
+==========
+So, it looks like we are going to start teaching physics, rocket science, and computer programming on YouTube, with this kOS library to help.
+
+What do we need?
+---------------
+
+ 1. Curriculum
+   - Rocket 0
+      - Physics
+      - Mass
+      - Velocity
+         - Speed and Direction
+         - Vectors
+      - TWR
+   - First Rocket
+      - Rocket Science
+         - Altitude Thrust vs duration
+         - Atmospheric drag
+      - Programming
+         - loops
+         - ifs
+         - events
+      - Math
+         - Basic algebra
+   - Second rocket
+      - Rocket Science
+         - Getting to Space
+         - Staging/Tsilovsky equation
+         - Altitude vs horizontal velocity
+         - Vectors
+      - Programming
+         - functions
+         - turing machines/runmode systems
+         - Structures, lists
+   - Third rocket
+      - Rocket Science
+         - Orbit
+         - Efficiency
+         - Losses
+            - Gravity
+            - Cosine/Steering
+            - Drag
+      - Physics
+         - Vis-viva equation
+         - 
+   - Fourth rocket
+      - Rocket Science
+         - Launch profiles
+   - Fifth rocket
+      - Rocket Science
+         - Basic Navigation
+         - Plane Changes
+         - Reference frames
+      - Trigonometry
+   - Sixth rocket
+      - Rocket Science
+         - Launch Azimuth/Missile targeting
+   - Seventh rocket
+      - Rocket Science
+         - Hohmann transfers
+         - Communications array geometry
+
 Rocket design
 =========
 
