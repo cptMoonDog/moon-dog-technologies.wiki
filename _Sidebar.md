@@ -1,1 +1,3 @@
-[Home](Home.md)
+[[Home]]
+[[Parameters]]
+[[Quickstart]]
