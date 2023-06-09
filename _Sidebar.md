@@ -1,6 +1,4 @@
 
 [[Home]]
 
-[[Parameters]]
-
 [[Quickstart]]
