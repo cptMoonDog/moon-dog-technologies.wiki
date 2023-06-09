@@ -37,12 +37,12 @@ Launch Vehicles
 --------
  1. Make a Launch Vehicle, make sure to include a KOS processor on the upper stage.
  2. Make a copy of `template.ks` in the `lv` directory. 
- 3. Edit your new Launch Vehicle definition file, and change any of the the default values to ones appropriate for your launch vehicle. (Note: Some may suggest, that this would be an appropriate use for JSON files, but believe it or not Kerboscript is better for human readability.)
+ 3. Edit your new Launch Vehicle definition file, and change any of the the default values to ones appropriate for your launch vehicle.
  4. In the VAB:
     - Set the bootfile for the processor on your launch vehicle to `lv.ks`
     - You can pass arguments to the script one of two ways:
        - Using the nameTag of the KOS processor on your launch vehicle.
-       - Or in the “0:/launchparameters.txt” file under the “//launch” line. This option exists for two reasons, argument strings are often longer than the text box, and it allows the single core to accept responsibility for the “payload.ks” routine, if desired.  See Payloads and Missions for more information.
+       - Or in the “0:/launch.conf/current.launch” file under the “//launch” line. This option exists for two reasons, argument strings are often longer than the text box, and it allows the single core to accept responsibility for the “payload.ks” routine, if desired.  See Payloads and Missions for more information.
     - Wherever you set it, the argument string should be one of the following:
       - `[LAUNCH SCRIPT]                               ` Launch to: equatorial, 80km (default values).
       - `[LAUNCH SCRIPT], [TARGET]                     ` Launch to: coplanar with target at 80km.
@@ -60,32 +60,39 @@ Payloads and Missions
     - Set the bootfile for the KOS processor on the spacecraft to `payload.ks`.
        - Note: If the upper stage would be a good choice for the duties of the payload, you have two options:
           - Add a second core to the upper stage and give it the “payload.ks” boot file.
-          - Or, if you only want to use the one core, under the “//payload” line in the “0:/launchparameters.txt” file provide the payload arguments.  This will cause the “lv.ks” boot file to directly run the payload boot file rather than send a message to the core that has that boot file.
+          - Or, if you only want to use the one core, under the “//payload” line in the “0:/launch.conf/current.launch” file provide the payload arguments.  This will cause the “lv.ks” boot file to directly run the payload boot file rather than send a message to the core that has that boot file.
     - Set the nameTag of the KOS processor to `[name you want your ship to have]:[name of mission to run], [mission parameter 1], [mission parameter 2], ... [mission parameter n]`.
  3. Mount your payload to your launch vehicle. The payload will wait until the launch vehicle delivers it to circular orbit and then run it's mission.
 
 Mission Structure
 =================
-Update: As of the Spaceman Spiff update, the paradigm for missions has changed.  It is now better to think of
-them as your space craft's firmware.  That is, the `payload.ks` boot file will compile the mission file to the core
+Think of `0:/missions` them as your space craft's firmware.  That is, the `payload.ks` boot file will compile the mission file to the core
 and assign it as the bootfile before liftoff.  Once the handoff from the booster computer to the payload computer
 core is complete, the `payload.ks` boot file will reboot the system, leaving the `mission` in command.
 
-The advantages of this, are that you need not clutter up the `boot` folder with custom boot files for each mission.
-The contrast to the old system is that there was not a very well defined difference between `program` and `mission`.
-That ambiguity is solved with this new paradigm.
+The advantages of this, is that you need not clutter up the `boot` folder with custom boot files for each mission.
 
-The `payload.ks` bootfile is exclusively intended for use by the PRIMARY core on a payload.  That is, the core that will be doing the driving for the whole ship after booster separation.
-If you have, for instance, another craft you will be deploying from this "mothership", use the `mission.ks` bootfile in the VAB.  The `mission.ks` bootfile compiles the mission file to the core
-as well, but does not maintain the overhead that the "payload core" needs to.  This allows, for instance, automated satellite constellation deployments, thusly:
+The `boot/payload.ks` file will always run the `missions` file once during `STATUS:PRELAUNCH`.  For best effect, `missions` should have a very specific structure:
 
-If you have a booster, with an `lv.ks` bootfile, it will deliver your payload to orbit.  Then, your `payload.ks` booted core can be given `mothership-comsat` in the `core:tag` to handle orbit design, and satellite deployment.
-Each satellite, given the `mission.ks` bootfile in the VAB, can then be given `deployable-comsat, [NAME], [ENGINE]` in the `core:tag` to handle circularization for themselves and handing the player back off to the "mothership".  If they are ever booted again, they could also be given a section of code intended to orient the solar panels...for instance.
+
+    if ship:status = "PRELAUNCH" {
+       // Prepare the core for flight and stow mission requirements
+       global mission_abort is {
+         // Abort programs here
+       }.
+    
+    } else if ship:status = ... {
+      // Mission firmware for situation 1 here
+    } else {
+      // Mission firmware for default situation here
+    }
+
+The mission_abort delegate is only called by `payload.ks` in the event that `payload.ks` receives an Abort signal.  This abort method will likely be changed in the future.
 
 Standalone Operation
 ====================
-The prefered system is to launch the kernel in interactive mode.  I am calling the system ISH, for "Interactive SHell".  Should fit well with the Kerbal ideal.
-To launch the system invoke the following command in the kOS window:
+There is an interactive mode.  
+To launch the system set your core bootfile to `ish.ks` or invoke one of the the following commands in the kOS window:
 
     runpath("0:/lib/core/kernel.ks", true).
 
@@ -124,6 +131,9 @@ While I have used these routines successfully in my own missions, some may still
 
 Updates
 =======
+08JUN2023
+After sometime away have restarted development.  The advent of KSP2 may make all this effort pointless eventually, but I have learned a lot, and kOS is actually a very good language, believe it or not.
+
 This latest update (4 Oct 2021), has involved some fairly major refactoring.  Everything should function generally the same as it has, but paths may have changed, so watch for that.
 
 (11 Oct 2021) Made a policy where programs only accept one string parameter.  This requires some minimal string processing in program definitions, but increases runtime safety; allowing the system to fail safely in the case of spurious user input.
